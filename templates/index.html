@@ -1,0 +1,85 @@
+{% extends 'layout.html' %}
+{% block title %}Home - Hospital{% endblock %}
+{% block content %}
+
+<!-- Inline CSS specific to homepage -->
+<style>
+  .welcome-section {
+    background: linear-gradient(to right, #0d6efd, #198754);
+    color: white;
+    padding: 50px 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    text-align: center;
+  }
+  .quick-actions {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  }
+  .quick-actions h5 {
+    color: #0d6efd;
+    font-weight: bold;
+    margin-bottom: 15px;
+  }
+  .quick-actions ul {
+    list-style-type: none;
+    padding: 0;
+  }
+  .quick-actions ul li {
+    margin: 8px 0;
+  }
+  .quick-actions ul li a {
+    text-decoration: none;
+    color: #198754;
+    font-weight: 500;
+  }
+  .quick-actions ul li a:hover {
+    color: #0d6efd;
+  }
+</style>
+
+<!-- Welcome section -->
+<div class="welcome-section">
+  <h1>Welcome to the Hospital Management Demo</h1>
+  <p>Use the navigation to try contact, complaint, booking, scheduling, and image upload forms.</p>
+  <a class="btn btn-light text-primary mt-3" href="{{ url_for('contact') }}">Contact Us</a>
+</div>
+
+<!-- Content grid -->
+<div class="row">
+  <div class="col-md-8">
+    <h2>Our Services</h2>
+    <p>
+      This Hospital Management System demo helps to manage key operations like
+      booking appointments, scheduling, recording complaints, and uploading images.
+    </p>
+    <p>
+      Navigate through the options to explore different features.
+    </p>
+  </div>
+  <div class="col-md-4">
+    <div class="quick-actions">
+      <h5>Quick Actions</h5>
+      <ul>
+        <li><a href="{{ url_for('contact') }}">📞 Contact</a></li>
+        <li><a href="{{ url_for('complaint') }}">📝 Complaint</a></li>
+        <li><a href="{{ url_for('booking') }}">📅 Booking</a></li>
+        <li><a href="{{ url_for('scheduling') }}">⏰ Scheduling</a></li>
+        <li><a href="{{ url_for('upload_image') }}">🖼 Upload Image</a></li>
+        <li><a href="{{ url_for('about') }}">🖼 About</a></li>
+        <li><a href="{{ url_for('checking') }}">🖼 Checking</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Inline JS specific to homepage -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    console.log("Index page loaded successfully!");
+  });
+</script>
+
+{% endblock %}

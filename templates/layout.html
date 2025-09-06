@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"> 
+  <head>
+    <meta charset="utf-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1"> 
+    <title>{% block title %}Hospital System{% endblock %}</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Inline Custom CSS -->
+    <style>
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f8f9fa;
+      }
+      .navbar-brand {
+        font-weight: bold;
+        font-size: 1.3rem;
+      }
+      .alert {
+        border-radius: 10px;
+      }
+      footer {
+        background-color: #0d6efd;
+        color: white;
+        text-align: center;
+        padding: 15px;
+        margin-top: 40px;
+      }
+      .btn-custom {
+        background-color: #198754;
+        color: #fff;
+      }
+      .btn-custom:hover {
+        background-color: #146c43;
+      }
+      /* Example hero section */
+      .hero {
+        background: linear-gradient(to right, #0d6efd, #198754);
+        color: white;
+        padding: 80px 20px;
+        text-align: center;
+        border-radius: 10px;
+        margin-bottom: 30px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+      <div class="container-fluid">
+        <a class="navbar-brand d-flex align-items-center" href="{{ url_for('index') }}">
+          <!-- Base64 placeholder image -->
+          <img src="{{ url_for('static', filename='images/hospital_logo.png') }}" 
+     alt="Hospital Logo" width="40" height="40" class="me-2 rounded-circle">
+
+          Hospital
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('contact') }}">Contact</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('complaint') }}">Complaint</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('booking') }}">Booking</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('scheduling') }}">Scheduling</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('checking') }}">Check</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('about') }}">About</a></li>
+          </ul>
+          <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link btn btn-light text-primary px-3" href="{{ url_for('admin_login') }}">Admin</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="container hero">
+      <h1>Welcome to Hospital Management System</h1>
+      <p>Manage bookings, complaints, schedules and more in one place</p>
+    </div>
+
+    <!-- Flash Messages -->
+    <div class="container mt-4">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, msg in messages %}
+            <div class="alert alert-{{ category }} shadow-sm">{{ msg }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2025 Hospital Management System | All Rights Reserved</p>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Inline Custom JS -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        console.log("Hospital Management System loaded!");
+      });
+    </script>
+  </body>
+</html>

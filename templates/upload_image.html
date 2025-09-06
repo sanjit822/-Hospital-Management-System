@@ -1,0 +1,61 @@
+{% extends 'layout.html' %}
+{% block title %}Upload Image - Hospital{% endblock %}
+{% block content %}
+
+<!-- Inline CSS specific to Upload Image page -->
+<style>
+  .upload-form {
+    background: #ffffff;
+    padding: 35px 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    margin-top: 25px;
+    text-align: center;
+  }
+  .upload-form h2 {
+    color: #6f42c1;
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+  .upload-form input[type="file"] {
+    border-radius: 8px;
+    padding: 10px;
+  }
+  .upload-form .btn-primary {
+    margin-top: 15px;
+    width: 100%;
+    padding: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    background-color: #6f42c1;
+    border-color: #6f42c1;
+  }
+  .upload-form .btn-primary:hover {
+    background-color: #5a32a3;
+    border-color: #5a32a3;
+  }
+</style>
+
+<!-- Upload Image Form -->
+<div class="container upload-form">
+  <h2>🖼️ Upload Image</h2>
+  <form method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+      <input class="form-control" type="file" name="image" accept="image/*">
+    </div>
+    <button class="btn btn-primary" type="submit">Upload</button>
+  </form>
+</div>
+
+<!-- Inline JS specific to Upload Image page -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const form = document.querySelector("form");
+    form.addEventListener("submit", function () {
+      alert("📸 Your image has been uploaded successfully!");
+    });
+  });
+</script>
+
+{% endblock %}

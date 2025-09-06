@@ -1,0 +1,248 @@
+{% extends 'layout.html' %}
+{% block title %}Admin Dashboard - Hospital{% endblock %}
+{% block content %}
+
+<!-- Inline CSS specific to Dashboard -->
+<style>
+  .dashboard-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .dashboard-header h2 {
+    font-weight: bold;
+    color: #0d6efd;
+  }
+  .stat-card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform 0.2s ease-in-out;
+  }
+  .stat-card:hover {
+    transform: translateY(-5px);
+  }
+  .stat-card h3 {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin: 0;
+    color: #0d6efd;
+  }
+  .stat-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #555;
+  }
+  .table-custom {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  .table-custom th {
+    background: #0d6efd;
+    color: white;
+  }
+  .card img {
+    border-radius: 10px 10px 0 0;
+    height: 180px;
+    object-fit: cover;
+  }
+  .logout-btn {
+    margin-top: 20px;
+    display: block;
+    text-align: center;
+  }
+</style>
+
+<!-- Dashboard Header -->
+<div class="dashboard-header">
+  <h2>📊 Admin Dashboard</h2>
+  <p>Manage hospital data efficiently</p>
+</div>
+
+<!-- Stats Row -->
+<div class="row mb-4">
+  <div class="col-md-2 col-6">
+    <div class="stat-card">
+      <h3>{{ stats.contacts }}</h3>
+      <p>Contacts</p>
+    </div>
+  </div>
+  <div class="col-md-2 col-6">
+    <div class="stat-card">
+      <h3>{{ stats.bookings }}</h3>
+      <p>Bookings</p>
+    </div>
+  </div>
+  <div class="col-md-2 col-6">
+    <div class="stat-card">
+      <h3>{{ stats.complaints }}</h3>
+      <p>Complaints</p>
+    </div>
+  </div>
+  <div class="col-md-2 col-6">
+    <div class="stat-card">
+      <h3>{{ stats.schedules }}</h3>
+      <p>Schedules</p>
+    </div>
+  </div>
+  <div class="col-md-2 col-6">
+    <div class="stat-card">
+      <h3>{{ stats.checks }}</h3>
+      <p>Checks</p>
+    </div>
+  </div>
+  <div class="col-md-2 col-6">
+    <div class="stat-card">
+      <h3>{{ stats.images }}</h3>
+      <p>Images</p>
+    </div>
+  </div>
+</div>
+
+<!-- Contacts -->
+<h3>📞 Contacts</h3>
+<div class="table-responsive table-custom mb-4">
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Date</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in contacts %}
+      <tr>
+        <td>{{ c.name }}</td>
+        <td>{{ c.email }}</td>
+        <td>{{ c.created_at }}</td>
+        <td>
+          <form method="post" action="{{ url_for('admin_delete', collection='contacts', id=c._id) }}">
+            <button class="btn btn-sm btn-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- Bookings -->
+<h3>📅 Bookings</h3>
+<div class="table-responsive table-custom mb-4">
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Patient</th>
+        <th>Doctor</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Created</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for b in bookings %}
+      <tr>
+        <td>{{ b.patient_name }}</td>
+        <td>{{ b.doctor or 'N/A' }}</td>
+        <td>{{ b.date or '-' }}</td>
+        <td>{{ b.time or '' }}</td>
+        <td>{{ b.created_at }}</td>
+        <td>
+          <form method="post" action="{{ url_for('admin_delete', collection='bookings', id=b._id) }}">
+            <button class="btn btn-sm btn-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- Complaints -->
+<h3>⚠️ Complaints</h3>
+<div class="table-responsive table-custom mb-4">
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Patient</th>
+        <th>Details</th>
+        <th>Date</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for cp in complaints %}
+      <tr>
+        <td>{{ cp.patient_name }}</td>
+        <td>{{ cp.details }}</td>
+        <td>{{ cp.created_at }}</td>
+        <td>
+          <form method="post" action="{{ url_for('admin_delete', collection='complaints', id=cp._id) }}">
+            <button class="btn btn-sm btn-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- Schedules -->
+<h3>🩺 Doctor Schedules</h3>
+<div class="table-responsive table-custom mb-4">
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Doctor</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in schedules %}
+      <tr>
+        <td>{{ s.doctor }}</td>
+        <td>{{ s.date }}</td>
+        <td>{{ s.start }} - {{ s.end }}</td>
+        <td>
+          <form method="post" action="{{ url_for('admin_delete', collection='schedules', id=s._id) }}">
+            <button class="btn btn-sm btn-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- Images -->
+<h3>🖼 Uploaded Images</h3>
+<div class="row">
+  {% for im in images %}
+  <div class="col-md-3">
+    <div class="card mb-3">
+      <img src="/static/images/{{ im.filename }}" class="card-img-top">
+      <div class="card-body text-center">
+        <p class="card-text"><small>Uploaded: {{ im.uploaded_at }}</small></p>
+        <form method="post" action="{{ url_for('admin_delete', collection='images', id=im._id) }}">
+          <button class="btn btn-sm btn-danger">Delete</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- Logout -->
+<div class="logout-btn">
+  <a class="btn btn-secondary" href="{{ url_for('admin_logout') }}">🚪 Logout</a>
+</div>
+
+{% endblock %}

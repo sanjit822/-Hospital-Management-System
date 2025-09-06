@@ -1,0 +1,64 @@
+{% extends 'layout.html' %}
+{% block title %}Complaint - Hospital{% endblock %}
+{% block content %}
+
+<!-- Inline CSS specific to Complaint page -->
+<style>
+  .complaint-form {
+    background: #ffffff;
+    padding: 35px 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+    margin-top: 25px;
+  }
+  .complaint-form h2 {
+    color: #dc3545;
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+  .complaint-form label {
+    font-weight: 500;
+    color: #444;
+  }
+  .complaint-form textarea {
+    resize: none;
+  }
+  .complaint-form .btn-primary {
+    width: 100%;
+    padding: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 8px;
+  }
+  .complaint-form .btn-primary:hover {
+    background-color: #bb2d3b;
+  }
+</style>
+
+<!-- Complaint Form -->
+<div class="container complaint-form">
+  <h2>📝 Lodge a Complaint</h2>
+  <form method="post">
+    <div class="mb-3">
+      <label class="form-label">Patient Name</label>
+      <input class="form-control" name="patient_name" placeholder="Enter patient's full name" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Complaint Details</label>
+      <textarea class="form-control" name="details" rows="4" placeholder="Describe your complaint..."></textarea>
+    </div>
+    <button class="btn btn-primary" type="submit">Submit Complaint</button>
+  </form>
+</div>
+
+<!-- Inline JS specific to Complaint page -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const form = document.querySelector("form");
+    form.addEventListener("submit", function () {
+      alert("⚠️ Your complaint has been submitted. Our staff will review it shortly.");
+    });
+  });
+</script>
+
+{% endblock %}

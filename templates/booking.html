@@ -1,0 +1,77 @@
+{% extends 'layout.html' %}
+{% block title %}Booking - Hospital{% endblock %}
+{% block content %}
+
+<!-- Inline CSS specific to Booking page -->
+<style>
+  .booking-form {
+    background: #ffffff;
+    padding: 35px 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    margin-top: 25px;
+  }
+  .booking-form h2 {
+    color: #0d6efd;
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+  .booking-form label {
+    font-weight: 500;
+    color: #444;
+  }
+  .booking-form input, 
+  .booking-form select {
+    border-radius: 8px;
+  }
+  .booking-form .btn-primary {
+    width: 100%;
+    padding: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 8px;
+  }
+  .booking-form .btn-primary:hover {
+    background-color: #0b5ed7;
+  }
+</style>
+
+<!-- Booking Form -->
+<div class="container booking-form">
+  <h2>📅 Appointment Booking</h2>
+  <form method="post">
+    <div class="mb-3">
+      <label class="form-label">Patient Name</label>
+      <input class="form-control" name="patient_name" placeholder="Enter patient's full name" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input class="form-control" name="email" type="email" placeholder="Enter email address">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Doctor</label>
+      <input class="form-control" name="doctor" placeholder="Doctor's name">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Date</label>
+      <input class="form-control" type="date" name="date">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Time</label>
+      <input class="form-control" type="time" name="time">
+    </div>
+    <button class="btn btn-primary" type="submit">Book Appointment</button>
+  </form>
+</div>
+
+<!-- Inline JS specific to Booking page -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const form = document.querySelector("form");
+    form.addEventListener("submit", function () {
+      alert("✅ Appointment booked successfully! Please check your email for confirmation.");
+    });
+  });
+</script>
+
+{% endblock %}

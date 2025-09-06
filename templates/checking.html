@@ -1,0 +1,94 @@
+{% extends 'layout.html' %}
+{% block title %}Check Booking{% endblock %}
+{% block content %}
+
+<!-- Inline CSS for Search Page -->
+<style>
+  .check-header {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  .check-header h2 {
+    font-weight: bold;
+    color: #0d6efd;
+  }
+  .search-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+  }
+  .results-table {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  .results-table th {
+    background: #0d6efd;
+    color: #fff;
+    text-align: center;
+  }
+  .results-table td {
+    text-align: center;
+    vertical-align: middle;
+  }
+  .no-results {
+    text-align: center;
+    color: #888;
+    margin-top: 20px;
+    font-style: italic;
+  }
+</style>
+
+<!-- Header -->
+<div class="check-header">
+  <h2>🔍 Check Booking</h2>
+  <p class="text-muted">Enter your email to find existing appointments</p>
+</div>
+
+<!-- Search Form -->
+<div class="search-card">
+  <form method="post">
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input class="form-control" name="email" placeholder="Enter your email" required> 
+    </div>
+    <button class="btn btn-primary w-100" type="submit">Search</button>
+  </form>
+</div>
+
+<!-- Search Results -->
+{% if results %}
+<h3 class="mb-3">📅 Results</h3>
+<div class="table-responsive results-table">
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Patient</th>
+        <th>Doctor</th>
+        <th>Date</th>
+        <th>Time</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in results %}
+      <tr>
+        <td>{{ r.patient_name }}</td>
+        <td>{{ r.doctor or 'N/A' }}</td>
+        <td>{{ r.date or 'N/A' }}</td>
+        <td>{{ r.time or '' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+  {% if request.method == 'POST' %}
+    <p class="no-results">❌ No bookings found for this email.</p>
+  {% endif %}
+{% endif %}
+
+{% endblock %}
